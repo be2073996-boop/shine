@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas Love 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #5b0719, #a31635, #25030c);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    width: 92%;
+    max-width: 500px;
+    margin: auto;
+    padding: 35px 15px;
+}
+
+.top {
+    font-size: 25px;
+    color: #ffd9a0;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #ffe5c0;
+    text-shadow: 0 0 15px #ffb4c8;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #ffe1e8;
+    margin-bottom: 25px;
+}
+
+.photo {
+    width: 100%;
+    max-height: 580px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 3px solid #f8d9a0;
+    box-shadow: 0 0 30px rgba(255, 220, 150, 0.4);
+}
+
+.start-btn, .yes-btn, .no-btn {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 27px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.start-btn {
+    background: #f8d9a0;
+    color: #720d24;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.start-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ffe4a5;
+}
+
+#questionPage {
+    display: none;
+    padding-top: 45px;
+}
+
+.question-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 230, 200, 0.5);
+    border-radius: 25px;
+    padding: 30px 15px;
+    box-shadow: 0 0 25px rgba(255, 210, 150, 0.2);
+}
+
+.mongol-script {
+    font-family: 'Noto Sans Mongolian', serif;
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    direction: ltr;
+    font-size: 30px;
+    line-height: 2;
+    height: 250px;
+    margin: 20px auto;
+    color: #ffe8b8;
+}
+
+.question-cyrillic {
+    font-size: 20px;
+    color: #ffe4e8;
+    line-height: 1.7;
+}
+
+.yes-btn {
+    background: #f8d9a0;
+    color: #750e27;
+    font-weight: bold;
+}
+
+.no-btn {
+    background: #ffffff;
+    color: #9a2441;
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+#surprise h2 {
+    color: #ffe5a8;
+    font-size: 26px;
+}
+
+#surprise p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: heartUp 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes heartUp {
+    to {
+        transform: translateY(-110vh) scale(1.7);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.footer {
+    color: #f6c6d1;
+    margin-top: 30px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="homePage">
+
+    <div class="top">🎄 ✨ ❄️ ✨ 🎄</div>
+
+    <h1>Merry Christmas, My Love ♡</h1>
+
+    <p class="subtitle">
+        Чамд зориулсан бяцхан шинэ жилийн сюрприз 💌
+    </p>
+
+    <img src="christmas-photo.png"
+         class="photo"
+         alt="My Christmas Photo">
+
+    <br>
+
+    <button class="start-btn" onclick="openQuestion()">
+        Намайг дар ♡
+    </button>
+
+    <div class="footer">
+        Made with love ❤️
+    </div>
+</div>
+
+
+<div class="container" id="questionPage">
+
+    <div class="top">🎁 🎄 🎁</div>
+
+    <div class="question-card">
+
+        <h1>✨ Нэг асуулт байна ✨</h1>
+
+        <div class="mongol-script">
+            ᠰᠢᠨ᠎ᠡ ᠣᠨ ᠢ ᠨᠠᠳᠠ ᠲᠠᠢ ᠬᠠᠮᠲᠤ ᠭᠠᠷᠭᠠᠬᠤ ᠤᠤ?
+        </div>
+
+        <p class="question-cyrillic">
+            Шинэ оныг надтай хамт гаргах уу? ❤️
+        </p>
+
+        <button class="yes-btn" onclick="sayYes()">
+            Тийм ээ ❤️
+        </button>
+
+        <button class="no-btn" id="noBtn" onclick="sayNo()">
+            Үгүй 🥺
+        </button>
+
+        <div id="surprise">
+
+            <h2>🎄 Чи миний бэлэг 🎄</h2>
+
+            <p>
+                Чи миний шинэ жилийн<br>
+                хамгийн гоё бэлэг шүү. ❤️
+            </p>
+
+            <p>
+                Ирэх ондоо хамтдаа<br>
+                олон сайхан дурсамж бүтээе.
+            </p>
+
+            <div style="font-size:35px;">
+                💖 🎁 💖
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// Цас будруулах
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 4) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Асуулт нээх
+function openQuestion() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("questionPage").style.display = "block";
+}
+
+// Тийм
+function sayYes() {
+    document.getElementById("surprise").style.display = "block";
+
+    document.querySelector(".yes-btn").style.display = "none";
+    document.querySelector(".no-btn").style.display = "none";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+// Зүрх хөөргөх
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💖", "💕", "🎄", "❄️"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// Үгүй товч зугтах
+function sayNo() {
+    let btn = document.getElementById("noBtn");
+
+    btn.innerText = "Хөөе, барьж чадахгүй ээ хха 😝";
+
+    btn.style.position = "fixed";
+    btn.style.left = Math.random() * 70 + 10 + "vw";
+    btn.style.top = Math.random() * 70 + 10 + "vh";
+}
+
+</script>
+
+</body>
+</html>
